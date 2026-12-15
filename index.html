@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10120f">
+  <meta name="description" content="Жомарт М. — студент из Казахстана. Интересуюсь робототехникой, астрономией, криптографией и ИИ.">
+  <title>Жомарт М. — личная страница</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10120f;
+      --panel: #171a16;
+      --panel-light: #1d211b;
+      --text: #f0f1e9;
+      --muted: #a1a69a;
+      --accent: #c3f56a;
+      --line: rgba(240, 241, 233, .11);
+      --radius: 22px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 82% 8%, rgba(147, 191, 82, .11), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+
+    .header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(16, 18, 15, .78);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: .95rem; font-weight: 700; letter-spacing: -.03em; }
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #14170f;
+      font-size: .82rem;
+      font-weight: 900;
+    }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 3vw, 34px); color: var(--muted); font-size: .88rem; }
+    .nav-links a, .text-link { position: relative; transition: color .2s ease; }
+    .nav-links a::after { position: absolute; right: 0; bottom: -7px; left: 0; height: 1px; background: var(--accent); content: ""; transform: scaleX(0); transform-origin: left; transition: transform .22s ease; }
+    .nav-links a:hover, .text-link:hover { color: var(--accent); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta { padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: .86rem; transition: border-color .2s, background .2s, transform .2s; }
+    .nav-cta:hover { border-color: var(--accent); background: rgba(195, 245, 106, .08); }
+    .nav-cta:hover .arrow, .button:hover .arrow { display: inline-block; transform: translate(2px, -2px); }
+    .nav-cta .arrow, .button .arrow { transition: transform .2s ease; }
+
+    .hero { display: grid; min-height: 660px; align-items: center; grid-template-columns: 1.15fr .85fr; gap: 56px; padding-block: 84px 104px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--accent); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow::before { width: 24px; height: 1px; background: currentColor; content: ""; }
+    h1 { max-width: 700px; margin: 22px 0 18px; font-size: clamp(3.2rem, 7.5vw, 6.6rem); font-weight: 650; letter-spacing: -.085em; line-height: .98; }
+    h1 span { color: var(--accent); }
+    .hero-copy { max-width: 490px; margin: 0; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.13rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 32px; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 10px; padding: 0 19px; border: 1px solid transparent; border-radius: 999px; font-size: .9rem; font-weight: 700; transition: transform .2s, background .2s, border-color .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--accent); color: #14170f; }
+    .button-primary:hover { background: #d3ff83; }
+    .button-quiet { border-color: var(--line); color: var(--text); }
+    .button-quiet:hover { border-color: rgba(195, 245, 106, .65); }
+    .arrow { font-size: 1.1rem; line-height: 1; }
+
+    .hero-card {
+      position: relative;
+      min-height: 410px;
+      overflow: hidden;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 75% 22%, rgba(195, 245, 106, .2), transparent 35%),
+        linear-gradient(145deg, #22271e, #151813 68%);
+      animation: float 7s ease-in-out infinite;
+      transition: border-color .3s ease, box-shadow .3s ease;
+    }
+    .hero-card:hover { border-color: rgba(195, 245, 106, .34); box-shadow: 0 24px 70px rgba(0, 0, 0, .2); }
+    .hero-card::before, .hero-card::after { position: absolute; border: 1px solid rgba(195, 245, 106, .18); border-radius: 50%; content: ""; }
+    .hero-card::before { width: 280px; height: 280px; right: -88px; top: 42px; }
+    .hero-card::after { width: 200px; height: 200px; right: -48px; top: 82px; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: .78rem; }
+    .availability { display: inline-flex; align-items: center; gap: 8px; }
+    .availability::before { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); content: ""; animation: glow 2.4s ease-in-out infinite; }
+    .monogram { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(195, 245, 106, .9); font-size: clamp(8rem, 17vw, 13rem); font-weight: 750; letter-spacing: -.13em; text-shadow: 0 15px 65px rgba(195, 245, 106, .13); }
+    .card-bottom { position: absolute; right: 30px; bottom: 28px; left: 30px; display: flex; align-items: end; justify-content: space-between; gap: 12px; }
+    .card-bottom strong { display: block; font-size: 1.05rem; }
+    .card-bottom span { color: var(--muted); font-size: .83rem; }
+    .card-index { color: var(--accent) !important; font-size: .78rem !important; letter-spacing: .12em; }
+
+    .section { padding-block: 84px; border-top: 1px solid var(--line); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 34px; }
+    .section-kicker { margin: 0 0 8px; color: var(--accent); font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 600; letter-spacing: -.065em; line-height: 1.1; }
+    .section-intro { max-width: 440px; margin: 0; color: var(--muted); font-size: .95rem; }
+
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
+    .about-copy, .fact-card, .skill-card, .project-card, .contact-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+    .about-copy { padding: clamp(24px, 4vw, 42px); transition: border-color .25s ease, background .25s ease; }
+    .about-copy:hover { border-color: rgba(195, 245, 106, .24); background: #191d17; }
+    .about-copy p { margin: 0; color: #c4c8bd; font-size: 1.05rem; }
+    .about-copy p + p { margin-top: 18px; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .fact-card { display: flex; min-height: 130px; flex-direction: column; justify-content: space-between; padding: 22px; background: var(--panel-light); transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+    .fact-card:hover { transform: translateY(-3px); border-color: rgba(195, 245, 106, .32); background: #22271d; }
+    .fact-card span { color: var(--muted); font-size: .78rem; }
+    .fact-card strong { font-size: 1.35rem; letter-spacing: -.04em; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card { min-height: 184px; padding: 24px; transition: transform .25s, border-color .25s, background .25s; }
+    .skill-card:hover, .project-card:hover { transform: translateY(-4px); border-color: rgba(195, 245, 106, .38); }
+    .skill-icon { display: grid; width: 42px; height: 42px; place-items: center; margin-bottom: 22px; border-radius: 13px; background: rgba(195, 245, 106, .1); color: var(--accent); font-size: 1rem; font-weight: 800; transition: transform .25s ease, background .25s ease; }
+    .skill-card:hover .skill-icon { transform: rotate(-6deg) scale(1.08); background: rgba(195, 245, 106, .16); }
+    .skill-card h3, .project-card h3 { margin: 0 0 8px; font-size: 1.08rem; letter-spacing: -.025em; }
+    .skill-card p, .project-card p { margin: 0; color: var(--muted); font-size: .88rem; }
+
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .project-card { position: relative; min-height: 250px; overflow: hidden; padding: 28px; transition: transform .25s, border-color .25s; }
+    .project-card::after { position: absolute; width: 190px; height: 190px; right: -48px; bottom: -96px; border: 1px solid rgba(195, 245, 106, .22); border-radius: 50%; box-shadow: 0 0 0 24px rgba(195, 245, 106, .025), 0 0 0 48px rgba(195, 245, 106, .025); content: ""; }
+    .project-number { color: var(--accent); font-size: .76rem; letter-spacing: .1em; }
+    .project-card h3 { margin-top: 35px; font-size: 1.35rem; }
+    .project-card p { max-width: 370px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .tag { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: #c2c7ba; font-size: .72rem; transition: color .2s ease, border-color .2s ease, background .2s ease; }
+    .project-card:hover .tag { border-color: rgba(195, 245, 106, .2); }
+    .achievements-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .achievement-card { position: relative; min-height: 210px; overflow: hidden; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, #1d211b, #151813); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .achievement-card:hover { transform: translateY(-4px); border-color: rgba(195, 245, 106, .38); box-shadow: 0 18px 48px rgba(0, 0, 0, .16); }
+    .achievement-mark { display: grid; width: 44px; height: 44px; place-items: center; margin-bottom: 24px; border: 1px solid rgba(195, 245, 106, .2); border-radius: 14px; background: rgba(195, 245, 106, .08); color: var(--accent); font-size: 1.15rem; transition: transform .25s ease, background .25s ease; }
+    .achievement-card:hover .achievement-mark { transform: rotate(-6deg) scale(1.06); background: rgba(195, 245, 106, .14); }
+    .achievement-card h3 { margin: 0 0 8px; font-size: 1.2rem; letter-spacing: -.03em; }
+    .achievement-card p { max-width: 430px; margin: 0; color: var(--muted); font-size: .92rem; }
+
+    .contact-section { padding-bottom: 100px; }
+    .contact-card { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: clamp(26px, 5vw, 52px); background: linear-gradient(120deg, #1d2419, #171a16 70%); }
+    .contact-card p { max-width: 520px; margin: 12px 0 0; color: var(--muted); }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .contact-link { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 15px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: .84rem; transition: border-color .2s, color .2s, background .2s, transform .2s; }
+    .contact-link:hover { transform: translateY(-2px); border-color: var(--accent); background: rgba(195, 245, 106, .06); color: var(--accent); }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding-block: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    @keyframes glow { 0%, 100% { box-shadow: 0 0 8px rgba(195, 245, 106, .45); } 50% { box-shadow: 0 0 16px rgba(195, 245, 106, .9); } }
+    @media (min-width: 761px) {
+      .skills-grid .skill-card:nth-child(2), .projects-grid .project-card:nth-child(2) { transition-delay: .08s; }
+      .skills-grid .skill-card:nth-child(3) { transition-delay: .16s; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .nav { min-height: 68px; }
+      .nav { flex-wrap: wrap; gap: 0 16px; padding-top: 12px; }
+      .brand, .nav-cta { margin-bottom: 12px; }
+      .nav-links { order: 3; display: flex; width: 100%; justify-content: space-between; gap: 12px; padding: 0 0 13px; font-size: .8rem; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 42px; padding-block: 72px 76px; }
+      .hero-card { min-height: 330px; }
+      .section { padding-block: 68px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 14px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .contact-card { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 32px); }
+      .hero { padding-top: 56px; }
+      h1 { font-size: clamp(3.1rem, 18vw, 5rem); }
+      .hero-card { min-height: 280px; padding: 22px; }
+      .card-bottom { right: 22px; bottom: 22px; left: 22px; }
+      .facts, .skills-grid, .projects-grid, .achievements-grid { grid-template-columns: 1fr; }
+      .fact-card { min-height: 112px; }
+      .project-card { min-height: 230px; }
+      .achievement-card { min-height: 190px; }
+      footer { flex-direction: column; gap: 6px; }
+    }
+    @media (max-width: 360px) {
+      .nav-links { gap: 8px; font-size: .73rem; }
+      .nav-cta { padding-inline: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="nav wrap" aria-label="Основная навигация">
+      <a class="brand" href="#начало" aria-label="Жомарт М. — на главную">
+        <span class="brand-mark">ЖМ</span>
+        <span>Жомарт М.</span>
+      </a>
+      <div class="nav-links">
+        <a href="#обо-мне">Обо мне</a>
+        <a href="#навыки">Интересы</a>
+        <a href="#достижения">Достижения / опыт</a>
+        <a href="#подход">Мой подход</a>
+        <a href="#проекты">Проекты</a>
+      </div>
+      <a class="nav-cta" href="#цели">Цели <span class="arrow">↘</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="начало">
+      <div>
+        <p class="eyebrow">Любопытство и системный подход</p>
+        <h1>Жомарт<br><span>М.</span></h1>
+        <p class="hero-copy">Я студент из Казахстана. Участвовал в нескольких олимпиадах по робототехнике и занимал призовые места. Ещё самостоятельно собрал каталог звёзд с обозначениями Байера и официальными названиями МАС. Интересуюсь астрономией, криптографией и ИИ, учусь рисовать и анимировать.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#проекты">Мой проект <span class="arrow">↘</span></a>
+          <a class="button button-quiet" href="#обо-мне">Немного обо мне</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Карточка Жомарта М.">
+        <div class="card-top">
+          <span class="availability">Исследую и создаю</span>
+          <span>01 / 03</span>
+        </div>
+        <div class="monogram" aria-hidden="true">ЖМ</div>
+        <div class="card-bottom">
+          <div><strong>Жомарт М.</strong><span>Студент · Казахстан</span></div>
+          <span class="card-index">DATA · AI</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="обо-мне">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><p class="section-kicker">Моя отправная точка</p><h2>Навожу порядок<br>в сложном.</h2></div>
+          <p class="section-intro">Я студент из Казахстана. Меня увлекают робототехника, звёзды, криптография и искусственный интеллект — и задачи, в которых важно разобраться в деталях.</p>
+        </div>
+        <div class="about-grid reveal">
+          <div class="about-copy">
+            <p>Живу в Казахстане. Люблю разбираться в сложных темах и превращать разрозненную информацию в понятную систему.</p>
+            <p>Самостоятельно собрал и классифицировал каталог звёзд с обозначениями Байера и официальными названиями Международного астрономического союза. Для него придумал свою систему нумерации и структуру папок.</p>
+            <p>Участвовал в нескольких олимпиадах по робототехнике и занимал призовые места. Мне интересны астрономия, криптография и искусственный интеллект.</p>
+            <p>Проверяю утверждения по первоисточникам и пересматриваю выводы, если меняются факты. Учусь рисовать и анимировать, ставлю высокие цели и делю их на небольшие шаги. Стараюсь делать жизнь интереснее и постоянно узнавать новое.</p>
+          </div>
+          <div class="facts">
+            <div class="fact-card"><span>Страна</span><strong>Казахстан</strong></div>
+            <div class="fact-card"><span>Интересы</span><strong>Робототехника · космос</strong></div>
+            <div class="fact-card"><span>Мой проект</span><strong>Каталог звёзд</strong></div>
+            <div class="fact-card"><span>Профессиональная цель</span><strong>Аналитик данных · инженер</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="навыки">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><p class="section-kicker">Вдохновение и практика</p><h2>Навыки / Интересы</h2></div>
+          <p class="section-intro">Робототехника, точные источники, творчество и технологии — направления, в которых я уже пробую себя и продолжаю учиться.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card reveal"><div class="skill-icon">⚙</div><h3>Робототехника</h3><p>Участвовал в нескольких олимпиадах по робототехнике и занимал призовые места.</p></article>
+          <article class="skill-card reveal"><div class="skill-icon">✦</div><h3>Астрономия</h3><p>Собрал собственный каталог звёзд и систематизировал данные по обозначениям Байера и официальным названиям МАС.</p></article>
+          <article class="skill-card reveal"><div class="skill-icon">⌘</div><h3>Криптография и ИИ</h3><p>Интересуюсь шифрованием и искусственным интеллектом, проверяю информацию и стараюсь понять, как всё устроено.</p></article>
+          <article class="skill-card reveal"><div class="skill-icon">✳</div><h3>Рисование и анимация</h3><p>Осваиваю новые навыки, разбивая большие творческие цели на небольшие шаги.</p></article>
+          <article class="skill-card reveal"><div class="skill-icon">⌕</div><h3>Работа с информацией</h3><p>Ищу первоисточники, проверяю утверждения и готов пересматривать выводы при появлении новых фактов.</p></article>
+          <article class="skill-card reveal"><div class="skill-icon">↗</div><h3>Постоянное развитие</h3><p>Люблю узнавать новое и искать способы сделать повседневную жизнь интереснее.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="достижения">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><p class="section-kicker">Опыт и самостоятельная работа</p><h2>Достижения / Опыт</h2></div>
+          <p class="section-intro">Практика в робототехнике и личный проект, в котором пригодились усидчивость и внимание к деталям.</p>
+        </div>
+        <div class="achievements-grid">
+          <article class="achievement-card reveal">
+            <div class="achievement-mark" aria-hidden="true">⚙</div>
+            <h3>Олимпиады по робототехнике</h3>
+            <p>Участвовал в нескольких олимпиадах и занимал призовые места. Этот опыт — важная часть моего интереса к технологиям и инженерным задачам.</p>
+          </article>
+          <article class="achievement-card reveal">
+            <div class="achievement-mark" aria-hidden="true">✦</div>
+            <h3>Каталог звёзд</h3>
+            <p>Самостоятельно собрал и классифицировал звёзды: использовал обозначения Байера и официальные названия МАС, разработал собственную нумерацию и структуру папок.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="подход">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><p class="section-kicker">Как я работаю</p><h2>Мой подход</h2></div>
+          <p class="section-intro">Мне важно не только найти ответ, но и понять, на чём он основан.</p>
+        </div>
+        <div class="achievements-grid">
+          <article class="achievement-card reveal">
+            <div class="achievement-mark" aria-hidden="true">⌕</div>
+            <h3>Проверяю источники</h3>
+            <p>Сверяю утверждения с первоисточниками и готов пересматривать выводы, если появляются новые факты.</p>
+          </article>
+          <article class="achievement-card reveal">
+            <div class="achievement-mark" aria-hidden="true">↗</div>
+            <h3>Двигаюсь небольшими шагами</h3>
+            <p>Ставлю высокие цели и разбиваю их на выполнимые этапы — так я учусь рисовать и анимировать.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="проекты">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><p class="section-kicker">Систематизирую то, что изучаю</p><h2>Проекты</h2></div>
+          <p class="section-intro">Самостоятельный проект на стыке астрономии, классификации и организации данных.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <span class="project-number">ПРОЕКТ 01 · АСТРОНОМИЯ</span>
+            <h3>Каталог звёзд</h3>
+            <p>Собрал и классифицировал звёзды по обозначениям Байера и официальным названиям МАС, добавив собственную систему нумерации и структуру папок.</p>
+            <div class="tag-row"><span class="tag">Астрономия</span><span class="tag">Классификация данных</span><span class="tag">Систематизация</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="цели">
+      <div class="wrap">
+        <div class="contact-card reveal">
+          <div>
+            <p class="section-kicker">К чему стремлюсь</p>
+            <h2>Данные, системы<br>и новые идеи.</h2>
+            <p>В будущем хочу работать аналитиком данных или инженером. Мне близки задачи, где нужны любознательность, точность и умение разложить сложное на понятные части.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Жомарт М.</span>
+    <span>Любопытство превращает вопросы в проекты.</span>
+  </footer>
+
+  <script>
+    const revealItems = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach((item) => observer.observe(item));
+  </script>
+</body>
+</html>
